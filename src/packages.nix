@@ -29,50 +29,5 @@ in
     starship
   ];
 
-  users.users.${user.name}.packages = with pkgs; [
-    amberol
-    android-tools
-    apostrophe
-    ardour
-    audio-sharing
-    blanket
-    bottles
-    carla
-    cine
-    collision
-    constrict
-    crosspipe
-    curtail
-    davinci-resolve
-    dialect
-    eartag
-    eyedropper
-    ffmpeg
-    firefox
-    fragments
-    fretboard
-    gimp3
-    gnome-boxes
-    gnome-mahjongg
-    gnome-obfuscate
-    gnome-sound-recorder
-    impression
-    junction
-    lilypond
-    mpv
-    multiplex
-    paper-clip
-    pika-backup
-    rawtherapee
-    rockbox-utility
-    switcheroo
-    tone3000
-    tor-browser
-    tuxguitar
-    valuta
-    video-trimmer
-    webcamize
-    wechat
-    zathura
-  ];
+  users.users.${user.name}.packages = with pkgs; [ ];
 }
