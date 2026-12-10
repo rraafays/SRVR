@@ -12,12 +12,6 @@ in
     ./src/packages.nix
     ./src/shell.nix
     ./src/timezone.nix
-
-    ./src/beets
-    ./src/media-tools
-    ./src/slskd
-    ./src/storage
-    ./src/transmission
   ];
 
   environment.sessionVariables = {
