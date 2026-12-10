@@ -33,7 +33,7 @@ in
   };
 
   networking = {
-    hostName = "X230T";
+    hostName = "SRVR";
     wireless.enable = true;
     networkmanager.enable = true;
     firewall = {
