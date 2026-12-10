@@ -23,13 +23,15 @@ in
   boot = {
     loader.grub = {
       enable = true;
-      device = "/dev/sda";
+      efiSupport = true;
+      device = "nodev";
       useOSProber = true;
       configurationLimit = 10;
     };
-    extraModulePackages = with config.boot.kernelPackages; [ v4l2loopback ];
-    kernelModules = [ "v412loopback" ];
-    kernelParams = [ "threadirqs" ];
+    loader.efi = {
+      efiSysMountPoint = "/boot";
+      canTouchEfiVariables = true;
+    };
   };
 
   networking = {
