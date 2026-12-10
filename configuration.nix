@@ -1,66 +1,117 @@
-{
-  config,
-  pkgs,
-  lib,
-  ...
-}:
+{ config, ... }:
 
 let
-  user = config.common.username;
+  user = import ./src/user.nix;
+  version = "26.11";
 in
 {
   imports = [
     ./hardware-configuration.nix
-    ./secrets.nix
-    ./src/common
-    ./src/system
-    ./src/shell
-    ./src/editor
+    ./src/editor.nix
+    ./src/languages.nix
+    ./src/packages.nix
+    ./src/shell.nix
+    ./src/timezone.nix
+
     ./src/beets
-    ./src/transmission
+    ./src/media-tools
     ./src/slskd
     ./src/storage
-    ./src/media-tools
+    ./src/transmission
   ];
 
-  common.username = lib.mkDefault "raf";
-  common.email = lib.mkDefault "rraf@tuta.io";
-  common.home.stateVersion = lib.mkDefault "26.05";
-
-  services.printing.enable = lib.mkForce false;
-  services.libinput.enable = lib.mkForce false;
-  services.pipewire.enable = lib.mkForce false;
+  environment.sessionVariables = {
+    GOPATH = "$HOME/.go";
+    MESA_GL_VERSION_OVERRIDE = "4.3";
+    MESA_GLSL_VERSION_OVERRIDE = "430";
+  };
 
   boot = {
-    kernelPackages = pkgs.linuxPackages_latest;
-    loader = {
-      systemd-boot.enable = true;
-      efi.canTouchEfiVariables = true;
+    loader.grub = {
+      enable = true;
+      device = "/dev/sda";
+      useOSProber = true;
+      configurationLimit = 10;
     };
+    extraModulePackages = with config.boot.kernelPackages; [ v4l2loopback ];
+    kernelModules = [ "v412loopback" ];
+    kernelParams = [ "threadirqs" ];
   };
 
   networking = {
-    hostName = "SRVR";
+    hostName = "X230T";
+    wireless.enable = true;
     networkmanager.enable = true;
-    firewall.enable = true;
+    firewall = {
+      enable = true;
+      allowedTCPPorts = [ ];
+      allowedUDPPorts = [ ];
+    };
   };
 
-  users.users.${user} = {
+  nix.settings.auto-optimise-store = true;
+  nixpkgs.config.allowUnfree = true;
+  powerManagement.cpuFreqGovernor = "performance";
+  system = {
+    stateVersion = version;
+    autoUpgrade = {
+      enable = true;
+      channel = "https://channels.nixos.org/nixos-${version}";
+      dates = "08:00";
+      operation = "switch";
+      runGarbageCollection = true;
+    };
+  };
+
+  services = {
+    openssh = {
+      enable = true;
+      settings.AcceptEnv = [
+        "LANG"
+        "LC_*"
+        "LC_ALL"
+        "LANGUAGE"
+        "XMODIFIERS"
+      ];
+    };
+    libinput.enable = true;
+    printing.enable = true;
+  };
+
+  security.sudo = {
+    enable = true;
+    extraConfig = ''
+      Defaults lecture = never
+      Defaults pwfeedback
+    '';
+  };
+
+  users.users.${user.name} = {
     isNormalUser = true;
-    description = user;
+    description = user.name;
     extraGroups = [
       "networkmanager"
+      "video"
       "wheel"
     ];
-    packages = [ ];
   };
 
-  environment.systemPackages = with pkgs; [
-    nixfmt
-    btop
-    hyperfine
-    unixtools.netstat
-  ];
-
-  system.stateVersion = "26.05";
+  documentation = {
+    enable = true;
+    dev.enable = true;
+    doc.enable = true;
+    info.enable = true;
+    nixos = {
+      enable = true;
+      includeAllModules = true;
+    };
+    man = {
+      man-db.enable = true;
+      mandoc.enable = false;
+      cache = {
+        enable = true;
+        generateAtRuntime = true;
+      };
+    };
+  };
 }
