@@ -1,10 +1,10 @@
+
 { pkgs, ... }:
 
-{
-  environment.systemPackages = with pkgs; [ beets imagemagick ];
-  environment.variables.BEETSDIR = "/away/main/Music/.beets/";
-  environment.etc."beets/config.yaml".text = ''
-    directory: /away/main/Music
+let
+  beetsConfig = pkgs.writeText "beets-config.yaml" ''
+    directory: /away/main/Music/
+    library: /away/main/Music/.beets/library.db
     threaded: yes
     original_date: yes
 
@@ -41,4 +41,15 @@
         - event: album_imported
           command: 'magick "{album.path}/max_cover.jpg" -resize 200x200^ -gravity center -extent 200x200 -interlace none "{album.path}/cover.jpg"'
   '';
+in
+{
+  environment = {
+    systemPackages = with pkgs; [ beets imagemagick ];
+    variables.BEETSDIR = "/away/main/Music/.beets/";
+  };
+  systemd.tmpfiles.rules = [
+    "d /away/main/Music/.beets 2775 raf users -"
+    "z /away/main/Music/.beets 2775 raf users -"
+    "L+ /away/main/Music/.beets/config.yaml - - - - ${beetsConfig}"
+  ];
 }
