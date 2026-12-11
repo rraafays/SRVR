@@ -13,6 +13,7 @@ in
     ./src/shell.nix
     ./src/timezone.nix
     ./src/slskd.nix
+    ./src/beets.nix
   ];
 
   environment.sessionVariables = {
