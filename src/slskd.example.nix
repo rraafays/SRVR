@@ -12,7 +12,7 @@
     openFirewall = true;
     settings = {
       web.authentication.disabled = true;
-      directories.downloads = "/away/main/Downloads/"
+      directories.downloads = "/away/main/Downloads/";
     };
   };
 }
