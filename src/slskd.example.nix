@@ -1,7 +1,6 @@
 { pkgs, ... }:
 
 {
-  users.users.slskd.extraGroups = [ "users" ];
   services.slskd = {
     environmentFile = pkgs.writeText "slskd.env" ''
       SLSKD_SLSK_USERNAME=
@@ -20,11 +19,12 @@
       };
     };
   };
+  users.users.slskd.extraGroups = [ "users" ];
   systemd = {
     tmpfiles.rules = [
-      "z /away/main/Downloads/SOULSEEK 2775 slskd users -"
-      "z /away/main/Downloads/SOULSEEK/complete 2775 slskd users -"
-      "z /away/main/Downloads/SOULSEEK/incomplete 2775 slskd users -"
+      "z /away/main/Downloads/SOULSEEK 2775 raf users -"
+      "z /away/main/Downloads/SOULSEEK/complete 2775 raf users -"
+      "z /away/main/Downloads/SOULSEEK/incomplete 2775 raf users -"
     ];
     services.slskd = {
       serviceConfig.ReadWritePaths = [ "/away/main/Downloads/SOULSEEK/" ];
