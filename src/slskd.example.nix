@@ -13,6 +13,7 @@
     openFirewall = true;
     settings = {
       web.authentication.disabled = true;
+      shares.directories = [ "/away/main/Music/" ];
       directories = {
         downloads = "/away/main/Downloads/SOULSEEK/complete";
         incomplete = "/away/main/Downloads/SOULSEEK/incomplete";
