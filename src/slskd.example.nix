@@ -27,7 +27,14 @@
       "d /away/main/Downloads/SOULSEEK/incomplete 2775 raf users -"
     ];
     services.slskd = {
-      serviceConfig.ReadWritePaths = [ "/away/main/Downloads/SOULSEEK/" ];
+      serviceConfig = {
+        ReadWritePaths = [
+          "/away/main/Downloads/SOULSEEK"
+          "/away/main/Downloads/SOULSEEK/complete"
+          "/away/main/Downloads/SOULSEEK/incomplete"
+        ];
+        BindPaths = [ "/away/main/Downloads/SOULSEEK" ];
+      };
       requires = [ "away-main.mount" "systemd-tmpfiles-setup.service" ];
       after = [ "away-main.mount" "systemd-tmpfiles-setup.service" ];
     };
