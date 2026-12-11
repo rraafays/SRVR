@@ -15,8 +15,8 @@
       web.authentication.disabled = true;
       shares.directories = [ "/away/main/Music/" ];
       directories = {
-        downloads = "/away/main/Downloads/SOULSEEK/complete";
-        incomplete = "/away/main/Downloads/SOULSEEK/incomplete";
+        downloads = "/away/main/Downloads/SOULSEEK/complete/";
+        incomplete = "/away/main/Downloads/SOULSEEK/incomplete/";
       };
     };
   };
@@ -27,7 +27,7 @@
       "z /away/main/Downloads/SOULSEEK/incomplete 2775 slskd users -"
     ];
     services.slskd = {
-      serviceConfig.ReadWritePaths = [ "/away/main/Downloads/SOULSEEK" ];
+      serviceConfig.ReadWritePaths = [ "/away/main/Downloads/SOULSEEK/" ];
       requires = [ "away-main.mount" "systemd-tmpfiles-setup.service" ];
       after = [ "away-main.mount" "systemd-tmpfiles-setup.service" ];
     };
