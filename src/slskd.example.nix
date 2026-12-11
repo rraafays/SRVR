@@ -33,7 +33,6 @@
           "/away/main/Downloads/SOULSEEK/complete"
           "/away/main/Downloads/SOULSEEK/incomplete"
         ];
-        BindPaths = [ "/away/main/Downloads/SOULSEEK" ];
       };
       requires = [ "away-main.mount" "systemd-tmpfiles-setup.service" ];
       after = [ "away-main.mount" "systemd-tmpfiles-setup.service" ];
