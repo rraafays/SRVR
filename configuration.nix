@@ -12,12 +12,11 @@ in
     ./src/packages.nix
     ./src/shell.nix
     ./src/timezone.nix
+    ./src/slskd.nix
   ];
 
   environment.sessionVariables = {
     GOPATH = "$HOME/.go";
-    MESA_GL_VERSION_OVERRIDE = "4.3";
-    MESA_GLSL_VERSION_OVERRIDE = "430";
   };
 
   boot = {
