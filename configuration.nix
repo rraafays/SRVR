@@ -60,6 +60,7 @@ in
   };
 
   services = {
+    udisks2.enable = true;
     openssh = {
       enable = true;
       settings.AcceptEnv = [
@@ -70,15 +71,23 @@ in
         "XMODIFIERS"
       ];
     };
-    libinput.enable = true;
-    printing.enable = true;
   };
 
-  security.sudo = {
-    enable = true;
-    extraConfig = ''
-      Defaults lecture = never
-      Defaults pwfeedback
+  security = {
+    sudo = {
+      enable = true;
+      extraConfig = ''
+        Defaults lecture = never
+        Defaults pwfeedback
+      '';
+    };
+    polkit.extraConfig = ''
+      polkit.addRule(function(action, subject) {
+        if (subject.isInGroup("wheel") &&
+            (action.id == "org.freedesktop.udisks2.filesystem-mount-other-seat" ||
+             action.id == "org.freedesktop.udisks2.filesystem-unmount-others"))
+          return polkit.Result.YES;
+      });
     '';
   };
 
