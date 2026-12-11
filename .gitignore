@@ -1,3 +1,2 @@
-result
-.cursor
-secrets.nix
+result*
+src/slskd.nix
