@@ -1,3 +1,4 @@
+
 { pkgs, ... }:
 
 {
@@ -19,23 +20,38 @@
       };
     };
   };
+
   users.users.slskd.extraGroups = [ "users" ];
-  systemd = {
-    tmpfiles.rules = [
-      "d /away/main/Downloads/SOULSEEK 2775 raf users -"
-      "d /away/main/Downloads/SOULSEEK/complete 2775 raf users -"
-      "d /away/main/Downloads/SOULSEEK/incomplete 2775 raf users -"
-    ];
-    services.slskd = {
+  systemd.services = {
+      slskd-directories = {
+      description = "Create slskd download directories";
+      requiredBy = [ "slskd.service" ];
+      before = [ "slskd.service" ];
+      requires = [ "away-main.mount" ];
+      after = [ "away-main.mount" ];
       serviceConfig = {
-        ReadWritePaths = [
-          "/away/main/Downloads/SOULSEEK"
-          "/away/main/Downloads/SOULSEEK/complete"
-          "/away/main/Downloads/SOULSEEK/incomplete"
-        ];
+        Type = "oneshot";
+        User = "root";
+        RemainAfterExit = true;
       };
-      requires = [ "away-main.mount" "systemd-tmpfiles-setup.service" ];
-      after = [ "away-main.mount" "systemd-tmpfiles-setup.service" ];
+      script = ''
+        install -d -o raf -g users -m 2775 \
+          /away/main/Downloads/SOULSEEK \
+          /away/main/Downloads/SOULSEEK/complete \
+          /away/main/Downloads/SOULSEEK/incomplete
+      '';
+    };
+    slskd = {
+      serviceConfig.ReadWritePaths = [ "/away/main/Downloads/SOULSEEK" ];
+      requires = [
+        "away-main.mount"
+        "slskd-directories.service"
+      ];
+      after = [
+        "away-main.mount"
+        "slskd-directories.service"
+      ];
     };
   };
 }
+
