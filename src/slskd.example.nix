@@ -1,4 +1,3 @@
-
 { pkgs, ... }:
 
 {
@@ -42,7 +41,10 @@
       '';
     };
     slskd = {
-      serviceConfig.ReadWritePaths = [ "/away/main/Downloads/SOULSEEK" ];
+      serviceConfig = {
+        ReadWritePaths = [ "/away/main/Downloads/SOULSEEK" ];
+        UMask = "0002";
+      };
       requires = [
         "away-main.mount"
         "slskd-directories.service"
