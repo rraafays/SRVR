@@ -16,8 +16,8 @@ let
     api_key_tvmaze = null;
     batch = false;
     episode_api = "tvmaze";
-    episode_directory = null;
-    episode_format = "{series} - S{season:02}E{episode:02} - {title}.{extension}";
+    episode_directory = "/away/main/Series/{series}/{season:02}/";
+    episode_format = "{date} {episode:02} - {title}.{extension}";
     hits = 5;
     ignore = [
       ".*sample.*"
@@ -46,7 +46,7 @@ let
     replace_after = {};
     replace_before = {};
     scene = false;
-    verbose = false;
+    verbose = true;
   };
 in
 {
