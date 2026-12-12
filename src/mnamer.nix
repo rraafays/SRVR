@@ -18,7 +18,7 @@ let
     episode_api = "tvmaze";
     episode_directory = "/away/main/Series/{series}/{season:02}/";
     episode_format = "{date} {episode:02} - {title}.{extension}";
-    hits = 5;
+    hits = 100;
     ignore = [
       ".*sample.*"
       "^RARBG.*"
@@ -46,7 +46,7 @@ let
     replace_after = {};
     replace_before = {};
     scene = false;
-    verbose = true;
+    verbose = false;
   };
 in
 {
