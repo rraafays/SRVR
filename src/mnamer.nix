@@ -37,7 +37,7 @@ let
       ".sub"
     ];
     movie_api = "tmdb";
-    movie_directory = "/path/to/Movies/{year} - {name}";
+    movie_directory = "/away/main/Movies/{year} - {name}";
     movie_format = "{name}.{extension}";
     no_guess = true;
     no_overwrite = true;
@@ -54,5 +54,22 @@ in
   environment.etc."mnamer/config.json" = {
     text = builtins.toJSON mnamerConfig;
     mode = "0644";
+  };
+  systemd.services = {
+      media-directories = {
+      description = "Create Films & Series directories";
+      requires = [ "away-main.mount" ];
+      after = [ "away-main.mount" ];
+      serviceConfig = {
+        Type = "oneshot";
+        User = "root";
+        RemainAfterExit = true;
+      };
+      script = ''
+        install -d -o raf -g users -m 2775 \
+          /away/main/Films/ \
+          /away/main/Series/
+      '';
+    };
   };
 }
