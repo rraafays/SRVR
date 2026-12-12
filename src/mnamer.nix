@@ -37,7 +37,7 @@ let
       ".sub"
     ];
     movie_api = "tmdb";
-    movie_directory = "/away/main/Movies/{year} - {name}";
+    movie_directory = "/away/main/Films/{year} - {name}";
     movie_format = "{name}.{extension}";
     no_guess = true;
     no_overwrite = true;
