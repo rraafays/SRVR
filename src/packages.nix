@@ -28,6 +28,4 @@ in
     rar
     starship
   ];
-
-  users.users.${user.name}.packages = with pkgs; [ mnamer ];
 }

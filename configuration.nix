@@ -14,6 +14,7 @@ in
     ./src/timezone.nix
     ./src/slskd.nix
     ./src/beets.nix
+    ./src/mnamer.nix
   ];
 
   environment.sessionVariables = {
