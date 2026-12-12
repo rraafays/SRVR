@@ -29,5 +29,5 @@ in
     starship
   ];
 
-  users.users.${user.name}.packages = with pkgs; [ filebot ];
+  users.users.${user.name}.packages = with pkgs; [ mnamer ];
 }
