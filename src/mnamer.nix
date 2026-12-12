@@ -72,4 +72,7 @@ in
       '';
     };
   };
+  system.activationScripts.media-directories = {
+    text = "${pkgs.systemd}/bin/systemctl start media-directories.service";
+  };
 }
