@@ -24,8 +24,6 @@
   systemd.services = {
       slskd-directories = {
       description = "Create slskd download directories";
-      requiredBy = [ "slskd.service" ];
-      before = [ "slskd.service" ];
       requires = [ "away-main.mount" ];
       after = [ "away-main.mount" ];
       serviceConfig = {
@@ -54,6 +52,9 @@
         "slskd-directories.service"
       ];
     };
+  };
+  system.activationScripts.slskd-directories = {
+    text = "${pkgs.systemd}/bin/systemctl start slskd-directories.service";
   };
 }
 
