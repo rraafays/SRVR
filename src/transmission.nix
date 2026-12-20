@@ -7,6 +7,7 @@
     group = "transmission";
     openRPCPort = true;
     openPeerPorts = true;
+    umask = "002";
     settings = {
       rpc-bind-address = "0.0.0.0";
       rpc-whitelist = "*";
