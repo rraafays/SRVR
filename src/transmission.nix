@@ -7,13 +7,13 @@
     group = "transmission";
     openRPCPort = true;
     openPeerPorts = true;
-    umask = "002";
     settings = {
       rpc-bind-address = "0.0.0.0";
       rpc-whitelist = "*";
       download-dir = "/away/main/Downloads/TRANSMISSION/complete/";
       incomplete-dir = "/away/main/Downloads/TRANSMISSION/incomplete/";
       incomplete-dir-enabled = true;
+      umask = "002";
     };
   };
   users.users.transmission.extraGroups = [ "users" ];
