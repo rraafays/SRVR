@@ -41,7 +41,7 @@ in
     networkmanager.enable = true;
     firewall = {
       enable = true;
-      allowedTCPPorts = [ 5030 ];
+      allowedTCPPorts = [ 5030 9091 ];
       allowedUDPPorts = [ ];
     };
   };
