@@ -18,7 +18,7 @@ let
     episode_api = "tvmaze";
     episode_directory = "/away/main/Series/{series}/{season:02}/";
     episode_format = "{date} {episode:02} - {title}.{extension}";
-    hits = 100;
+    hits = 10;
     ignore = [
       ".*sample.*"
       "^RARBG.*"
