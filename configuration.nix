@@ -15,6 +15,7 @@ in
     ./src/slskd.nix
     ./src/beets.nix
     ./src/mnamer.nix
+    ./src/transmission.nix
   ];
 
   environment.sessionVariables = {
