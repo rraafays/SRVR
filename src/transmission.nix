@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, lib, ... }:
 
 {
   services.transmission = {
@@ -36,7 +36,7 @@
     transmission = {
       serviceConfig = {
         ReadWritePaths = [ "/away/main/Downloads/TRANSMISSION" ];
-        UMask = "0002";
+        UMask = lib.mkForce "0002";
       };
       requires = [
         "away-main.mount"
