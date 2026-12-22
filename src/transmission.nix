@@ -14,7 +14,7 @@
       incomplete-dir = "/away/main/Downloads/TRANSMISSION/incomplete/";
       incomplete-dir-enabled = true;
       umask = "002";
-      download-queue-size = 2;
+      download-queue-size = 4;
       queue-stalled-enabled = true;
       queue-stalled-minutes = 30;
     };
