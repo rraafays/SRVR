@@ -10,8 +10,8 @@ let
 
     import:
       write: yes
-      copy: yes
-      move: no
+      copy: no
+      move: yes
       log: /away/main/Music/.beets/import.log
 
     plugins:
