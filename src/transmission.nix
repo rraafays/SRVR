@@ -7,6 +7,7 @@
     group = "transmission";
     openRPCPort = true;
     openPeerPorts = true;
+    webHome = "${pkgs.trgui-ng-web}";
     settings = {
       rpc-bind-address = "0.0.0.0";
       rpc-whitelist = "*";
