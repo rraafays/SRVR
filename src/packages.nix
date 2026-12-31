@@ -26,6 +26,7 @@ in
     nix-search
     nix-your-shell
     p7zip
+    python314Packages.subliminal
     rar
     starship
   ];
