@@ -16,6 +16,7 @@ in
     ./src/beets.nix
     ./src/mnamer.nix
     ./src/transmission.nix
+    ./src/subliminal.nix
   ];
 
   environment.sessionVariables = {
