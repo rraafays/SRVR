@@ -33,10 +33,20 @@
             --force-embedded-subtitles \
             --language=en \
             --language=es \
-            --language=zh-cn \
-            --language=zh-tw \
-            --language=kor \
             --language=ja-jp \
+            --language=kor \
+            --language=zh-hans \
+            --language=zh-hant \
+            --language=zh-cn \
+            --language=zh-gb \
+            --language=zh-hk \
+            --language=zh-mo \
+            --language=zh-my \
+            --language=zh-sg \
+            --language=zh-tw \
+            --language=zh-us \
+            --language=zho-gb \
+            --language=zho-us \
             --verbose \
             "$file"
         done
