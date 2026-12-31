@@ -13,7 +13,7 @@
   systemd.services.subliminal-watcher = {
     description = "Download English subtitles for new films";
     serviceConfig = {
-      Type = "oneshot";
+      Type = "exec";
       User = "raf";
       ExecStart = pkgs.writeShellScript "subliminal-watcher" ''
         find /away/main/Films -type f \( \
