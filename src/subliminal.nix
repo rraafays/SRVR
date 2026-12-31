@@ -27,7 +27,7 @@
           ${pkgs.python314Packages.subliminal}/bin/subliminal download --force-embedded-subtitles --language=zh-cn "$file"
           ${pkgs.python314Packages.subliminal}/bin/subliminal download --force-embedded-subtitles --language=zh-tw "$file"
           ${pkgs.python314Packages.subliminal}/bin/subliminal download --force-embedded-subtitles --language=kor "$file"
-          ${pkgs.python314Packages.subliminal}/bin/subliminal download --force-embedded-subtitles --language=jp "$file"
+          ${pkgs.python314Packages.subliminal}/bin/subliminal download --force-embedded-subtitles --language=ja-jp "$file"
         done
       '';
     };
