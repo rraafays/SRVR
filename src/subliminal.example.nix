@@ -81,8 +81,8 @@
             py="''${py//zh-hans/zh-py}"
             [ -f "$py" ] && continue
             echo "Pinyin: $cn -> $py"
-            if ! ${pkgs.python314Packages.pypinyin}/bin/pypinyin \
-              "$(${pkgs.coreutils}/bin/cat "$cn")" > "$py"; then
+            if ! ${pkgs.coreutils}/bin/cat "$cn" | \
+              ${pkgs.python314Packages.pypinyin}/bin/pypinyin > "$py"; then
               echo "WARNING: Pypinyin failed for $cn"
               ${pkgs.coreutils}/bin/rm -f "$py"
             fi
